@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐹 Чумыркоин — вход в сеть</title>
+
+<!-- ================= НАСТРОЙКА ================= -->
+<!-- ЗАМЕНИ ссылку ниже на свою (её печатает программа при запуске) -->
+<script>
+  const CHUMYR_URL = "https://СЮДА_ВСТАВЬ_СВОЮ_ССЫЛКУ.trycloudflare.com";
+  // авто-редирект через 2 секунды:
+  if (CHUMYR_URL.startsWith("https://") && !CHUMYR_URL.includes("СЮДА")) {
+    setTimeout(() => { location.href = CHUMYR_URL; }, 2000);
+  }
+</script>
+<!-- ============================================== -->
+
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1000px 500px at 70% -10%, #16303f 0%, #0d1117 55%);
+    color: #e6edf6; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    text-align: center;
+  }
+  .card {
+    background: #131a24; border: 1px solid #263142; border-radius: 20px;
+    padding: 48px 40px; max-width: 460px; box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .logo { font-size: 84px; }
+  h1 { margin: 10px 0 4px; font-size: 32px; }
+  .muted { color: #8b98ab; margin-bottom: 28px; }
+  a.btn {
+    display: inline-block; background: #16c784; color: #06281c; text-decoration: none;
+    font-size: 19px; font-weight: 800; padding: 18px 42px; border-radius: 14px;
+    transition: transform .15s;
+  }
+  a.btn:hover { transform: translateY(-2px); }
+  .small { font-size: 12px; color: #8b98ab; margin-top: 22px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🐹⛏️</div>
+    <h1>Чумыркоин</h1>
+    <div class="muted">своя крипта для своих: майни, торгуй, создавай монеты</div>
+    <a class="btn" id="enter" href="#">ВОЙТИ В СЕТЬ →</a>
+    <div class="small">Если не перекинуло автоматически — нажми кнопку.<br>
+    Сеть работает, пока запущена программа у владельца.</div>
+  </div>
+  <script>
+    const btn = document.getElementById("enter");
+    if (CHUMYR_URL.startsWith("https://") && !CHUMYR_URL.includes("СЮДА")) {
+      btn.href = CHUMYR_URL;
+    } else {
+      btn.textContent = "⚠ ССЫЛКА ЕЩЁ НЕ НАСТРОЕНА";
+      btn.style.background = "#ffc43d";
+    }
+  </script>
+</body>
+</html>
